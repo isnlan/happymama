@@ -1,39 +1,144 @@
-@import '/variable.less';
+@import '/styles/pregnancy.less';
 
-@home-tab-item-height: 96rpx;
-
-.home-container {
-  height: calc(100vh - @tab-bar-height);
-
-  .home-content {
-    height: calc(100% - @nav-bar-height);
-  }
-
-  .t-tabs {
-    --td-tab-item-tag-height: @home-tab-item-height;
-    --td-tab-font-size: @font-size-small;
-    width: 100%;
-    height: 100%;
-
-    &__content {
-      height: calc(100% - @home-tab-item-height);
-      overflow: auto;
-      background-color: @bg-color;
-    }
-  }
-
-  .home-card-list {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 24rpx 12rpx;
-    padding: 24rpx;
-    background-color: @bg-color;
-  }
+.greeting {
+  margin: 8rpx 0 20rpx;
+  color: #62544d;
+  font-size: 28rpx;
+  font-weight: 700;
 }
-
-.home-release {
-  position: fixed;
-  bottom: 208rpx;
-  right: 32rpx;
+.progress-card {
+  padding: 32rpx;
+  border-radius: 18rpx;
+  color: #fff;
+  background: #e77c63;
+  box-shadow: 0 12rpx 26rpx rgba(188, 98, 73, 0.2);
+}
+.progress-label {
+  font-size: 24rpx;
+  opacity: 0.88;
+}
+.progress-label text {
+  float: right;
+}
+.progress-main {
+  margin: 12rpx 0;
+  font-size: 46rpx;
+  font-weight: 700;
+}
+.progress-meta {
+  font-size: 25rpx;
+  opacity: 0.9;
+}
+.progress-meta text {
+  display: inline-block;
+  width: 12rpx;
+}
+.progress-line {
+  height: 10rpx;
+  margin-top: 26rpx;
+  overflow: hidden;
+  border-radius: 10rpx;
+  background: rgba(255, 255, 255, 0.35);
+}
+.progress-fill {
+  height: 100%;
+  min-width: 8rpx;
+  border-radius: inherit;
+  background: #fff7ee;
+}
+.nutrient {
+  margin-bottom: 14rpx;
+  color: #c46551;
+  font-size: 25rpx;
+}
+.meal-row {
+  display: flex;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f2ebe7;
+}
+.meal-row:last-child {
+  border-bottom: 0;
+}
+.meal-label {
+  flex: 0 0 86rpx;
+  color: #9a7467;
+  font-size: 26rpx;
+}
+.meal-value {
+  flex: 1;
+  color: #584d47;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+.task-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f1ebe7;
+}
+.task-row:last-of-type {
+  border-bottom: 0;
+}
+.task-check {
+  flex: 0 0 94rpx;
+  margin-right: 16rpx;
+  padding: 8rpx 0;
+  border-radius: 8rpx;
+  color: #bd705d;
+  background: #fff0e9;
+  text-align: center;
+  font-size: 22rpx;
+}
+.task-body {
+  color: #594e48;
+  font-size: 27rpx;
+  line-height: 1.5;
+}
+.task-body text {
+  display: block;
+  margin-top: 6rpx;
+  color: #968b84;
+  font-size: 23rpx;
+}
+.task-row.completed .task-check,
+.family-task.completed {
+  color: #548068;
+  background: #e9f5ed;
+}
+.task-row.completed .task-body {
+  color: #8b817a;
+  text-decoration: line-through;
+}
+.readonly-tip {
+  margin-top: 12rpx;
+  color: #937c72;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+.attention-row {
+  padding: 16rpx 0;
+  color: #685d56;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+.attention-level {
+  display: inline-block;
+  margin-bottom: 7rpx;
+  padding: 3rpx 10rpx;
+  border-radius: 6rpx;
+  color: #92715f;
+  background: #f9f0e8;
+  font-size: 21rpx;
+}
+.attention-level.urgent {
+  color: #bd6253;
+  background: #ffe8e4;
+}
+.family-task {
+  margin-bottom: 0;
+}
+.family-task-title {
+  color: #3f6752;
+  font-size: 29rpx;
+  font-weight: 700;
 }

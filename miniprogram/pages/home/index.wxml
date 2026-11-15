@@ -1,48 +1,58 @@
-<nav nav-type="search" />
-<view class="home-container">
-  <view class="home-content">
-    <t-tabs defaultValue="recommend">
-      <t-tab-panel label="推荐" value="recommend">
-        <t-pull-down-refresh
-          value="{{enable}}"
-          bind:refresh="onRefresh"
-          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
-        >
-          <view class="home-card-list">
-            <t-swiper
-              list="{{swiperList}}"
-              navigation="{{ { type: 'dots-bar' } }}"
-              height="488rpx"
-              style="width: 340rpx"
-            />
-            <card
-              wx:for="{{cardInfo}}"
-              wx:key="index"
-              desc="{{item.desc}}"
-              url="{{item.url}}"
-              tags="{{item.tags}}"
-            />
-          </view>
-        </t-pull-down-refresh>
-      </t-tab-panel>
-      <t-tab-panel label="我的关注" value="follow">
-        <view class="home-card-list">
-          <card
-            wx:for="{{focusCardInfo}}"
-            wx:key="index"
-            desc="{{item.desc}}"
-            url="{{item.url}}"
-            tags="{{item.tags}}"
-          />
-        </view>
-      </t-tab-panel>
-    </t-tabs>
+<view class="pregnancy-page" wx:if="{{ready}}">
+  <view wx:if="{{progress && progress.hasWeeklyContent}}">
+    <view class="greeting">{{greeting}}</view>
+    <view class="progress-card" bindtap="goToProfile">
+      <view class="progress-label">当前孕期进度 <text>查看档案</text></view>
+      <view class="progress-main">孕 {{progress.weeks}} 周 + {{progress.days}} 天</view>
+      <view class="progress-meta"
+        >已怀孕 {{progress.gestationDays}} 天 <text></text> 距预产期 {{progress.daysUntilDue}} 天</view
+      >
+      <view class="progress-line"><view class="progress-fill" style="width: {{progressPercent}}%;"></view></view>
+    </view>
+
+    <view class="section-title">今天吃什么</view>
+    <view class="card meal-card">
+      <view class="nutrient">本周重点：{{daily.nutrient}}</view>
+      <view class="meal-row" wx:for="{{daily.meals}}" wx:key="label">
+        <view class="meal-label">{{item.label}}</view>
+        <view class="meal-value">{{item.value}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">生活规律</view>
+    <view class="card">
+      <view
+        class="task-row {{item.className}}"
+        wx:for="{{tasks}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="toggleTask"
+      >
+        <view class="task-check">{{item.statusText}}</view>
+        <view class="task-body"><view>{{item.title}}</view><text>{{item.note}}</text></view>
+      </view>
+      <view wx:if="{{!isMother}}" class="readonly-tip">家人视图为只读演示，孕妈可在本机完成生活待办。</view>
+    </view>
+
+    <view class="section-title">今日注意事项</view>
+    <view class="card attention-card">
+      <view class="attention-row" wx:for="{{daily.attention}}" wx:key="level">
+        <view class="attention-level {{item.className}}">{{item.level}}</view>
+        <view>{{item.text}}</view>
+      </view>
+    </view>
+
+    <view class="section-title">家人可以做什么</view>
+    <view class="card mint-card family-task {{familyTask.className}}" bindtap="toggleFamilyTask">
+      <view class="family-task-title">{{familyTask.title}}</view>
+      <view class="card-copy">{{familyTask.note}}</view>
+    </view>
+    <view class="notice">健康管理参考，不替代产检和医生诊断。出现任何让你担忧的症状，请联系产科医生。</view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <view class="page-title">请先核对孕期日期</view>
+    <view class="page-subtitle">{{emptyMessage}}</view>
+    <button class="primary-button" bindtap="goToProfile">去修改档案</button>
   </view>
 </view>
-
-<view class="home-release">
-  <t-button theme="primary" size="large" icon="add" shape="round" bindtap="goRelease">
-    发布
-  </t-button>
-</view>
-<t-message id="t-message" />

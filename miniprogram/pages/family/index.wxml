@@ -1,0 +1,59 @@
+<view class="pregnancy-page" wx:if="{{ready}}">
+  <view class="page-title">家庭一起参与</view>
+  <view class="page-subtitle">这是本机演示模式，数据不会同步到其他设备。</view>
+
+  <view wx:if="{{!family}}" class="empty-state card">
+    <view class="card-title">创建本机家庭</view>
+    <view class="card-copy">建立后可添加家人称呼、查看共同待办，并切换家人视图验证权限。</view>
+    <button wx:if="{{isMother}}" class="primary-button" bindtap="createFamily">创建家庭</button>
+    <view wx:else class="notice">家人视图不能创建家庭，请切换回孕妈视图。</view>
+  </view>
+
+  <view wx:else>
+    <view class="family-summary">
+      <view class="family-name">{{family.name}}</view>
+      <view>孕 {{progress.weeks}} 周 + {{progress.days}} 天</view>
+      <view class="family-summary-copy"
+        >{{isMother ? '由孕妈管理本机成员和关键档案' : '家人视图：可查看并完成支持事项'}}</view
+      >
+    </view>
+
+    <view wx:if="{{hasGuide}}">
+      <view class="section-title">今天可以帮她做什么</view>
+      <view class="card mint-card support-card {{familyTask.completed ? 'completed' : ''}}" bindtap="toggleSupportTask">
+        <view class="card-title">{{familyTask.completed ? '已完成支持事项' : familyTask.title}}</view>
+        <view class="card-copy">{{familyTask.note}}</view>
+      </view>
+    </view>
+    <view wx:else class="notice">当前日期不在内置孕周指南范围内，暂不显示普通支持待办，请先核对档案。</view>
+
+    <view class="section-title">本机查看角色</view>
+    <view class="role-row card">
+      <button class="role-button {{isMother ? 'active' : ''}}" data-role="mother" bindtap="switchRole">孕妈视图</button>
+      <button class="role-button {{!isMother ? 'active' : ''}}" data-role="family" bindtap="switchRole"
+        >家人视图</button
+      >
+    </view>
+
+    <view class="section-title">成员</view>
+    <view class="card members-card">
+      <view class="member-row" wx:for="{{family.members}}" wx:key="id">
+        <view
+          ><view class="member-name">{{item.name}}</view><view class="member-relation">{{item.relation}}</view></view
+        >
+        <view wx:if="{{isMother && item.id !== 'mother'}}" class="remove" data-id="{{item.id}}" bindtap="removeMember"
+          >移除</view
+        >
+      </view>
+      <view wx:if="{{isMother && family.members.length < 6}}" class="member-form">
+        <input value="{{memberName}}" placeholder="家人称呼" maxlength="12" bindinput="onNameInput" />
+        <input value="{{memberRelation}}" placeholder="关系，例如伴侣" maxlength="12" bindinput="onRelationInput" />
+        <button class="secondary-button" bindtap="addMember">添加成员</button>
+      </view>
+      <view wx:if="{{isMother && family.members.length >= 6}}" class="limit-tip"
+        >已添加 5 位家人，达到本机演示上限。</view
+      >
+    </view>
+  </view>
+  <view class="notice">真实跨设备邀请、数据同步和成员身份验证需要接入云开发或服务端，本期未启用。</view>
+</view>

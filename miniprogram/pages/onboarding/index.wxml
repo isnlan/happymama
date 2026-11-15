@@ -1,0 +1,52 @@
+<view class="onboarding-page">
+  <view class="hero">
+    <view class="eyebrow">孕期好好过</view>
+    <view class="title">先建立一份安心的孕期档案</view>
+    <view class="copy">日期仅保存在这台设备中，可随时在“我的”里修改。</view>
+  </view>
+
+  <view wx:if="{{!isEdit}}" class="form-card">
+    <view class="form-label">我的身份</view>
+    <view class="choice-row">
+      <view class="choice {{role === 'mother' ? 'active' : ''}}" data-role="mother" bindtap="chooseRole">我是孕妈</view>
+      <view class="choice {{role === 'family' ? 'active' : ''}}" data-role="family" bindtap="chooseRole">我是家人</view>
+    </view>
+  </view>
+
+  <view wx:if="{{role === 'family' && !isEdit}}" class="form-card family-entry">
+    <view class="form-label">本机家庭演示</view>
+    <view class="form-copy">家人模式只读取本机已建立的孕期档案，不会共享到其他设备。</view>
+    <button class="primary-button" bindtap="enterAsFamily">以家人视图进入</button>
+  </view>
+
+  <view wx:if="{{role === 'mother' || isEdit}}" class="form-card">
+    <view class="form-label">怎么称呼你</view>
+    <input class="text-input" value="{{name}}" placeholder="例如：小林" maxlength="12" bindinput="onNameInput" />
+
+    <view class="form-label date-label">计算方式</view>
+    <view class="choice-row">
+      <view class="choice {{basis === 'lmp' ? 'active' : ''}}" data-basis="lmp" bindtap="chooseBasis"
+        >末次月经日期</view
+      >
+      <view class="choice {{basis === 'due' ? 'active' : ''}}" data-basis="due" bindtap="chooseBasis"
+        >医生给的预产期</view
+      >
+    </view>
+
+    <view class="form-label date-label">{{basis === 'lmp' ? '末次月经日期' : '预产期'}}</view>
+    <picker mode="date" value="{{date}}" end="{{maxDate}}" bindchange="onDateChange">
+      <view class="date-picker">{{date}} <text>修改</text></view>
+    </picker>
+  </view>
+
+  <view wx:if="{{(role === 'mother' || isEdit) && preview}}" class="preview-card">
+    <view class="preview-title">估算结果</view>
+    <view class="preview-main">孕 {{preview.weeks}} 周 + {{preview.days}} 天</view>
+    <view class="preview-copy">已怀孕 {{preview.gestationDays}} 天，预计预产期 {{preview.dueDate}}</view>
+  </view>
+
+  <button wx:if="{{role === 'mother' || isEdit}}" class="save-button" bindtap="saveMotherProfile"
+    >{{isEdit ? '保存修改' : '确认并进入今日'}}</button
+  >
+  <view class="disclaimer">以上日期为基于填写信息的估算，用于健康管理参考，不替代产检和医生诊断。</view>
+</view>

@@ -1,0 +1,92 @@
+@import '/styles/pregnancy.less';
+
+.family-summary {
+  padding: 32rpx;
+  border-radius: 18rpx;
+  color: #fff;
+  background: #5c9274;
+}
+.family-name {
+  margin-bottom: 12rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+}
+.family-summary-copy {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  opacity: 0.88;
+}
+.support-card.completed {
+  background: #e9f5ed;
+}
+.role-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 0;
+}
+.role-button {
+  flex: 1;
+  height: 70rpx;
+  margin: 0;
+  padding: 0;
+  border: 1rpx solid #e9ded7;
+  border-radius: 10rpx;
+  color: #7b6c65;
+  background: #fff;
+  font-size: 26rpx;
+  line-height: 70rpx;
+}
+.role-button::after {
+  border: 0;
+}
+.role-button.active {
+  border-color: #5c9274;
+  color: #3f7557;
+  background: #eff8f3;
+  font-weight: 700;
+}
+.member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0e8e4;
+}
+.member-name {
+  color: #514842;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+.member-relation {
+  margin-top: 4rpx;
+  color: #958880;
+  font-size: 23rpx;
+}
+.remove {
+  color: #c66552;
+  font-size: 25rpx;
+}
+.member-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14rpx;
+  margin-top: 24rpx;
+}
+.member-form input {
+  min-width: 0;
+  height: 72rpx;
+  padding: 0 16rpx;
+  border-radius: 10rpx;
+  background: #faf6f3;
+  font-size: 25rpx;
+  line-height: 72rpx;
+}
+.member-form .secondary-button {
+  grid-column: span 2;
+  width: 100%;
+}
+.limit-tip {
+  margin-top: 22rpx;
+  color: #937c72;
+  font-size: 24rpx;
+}

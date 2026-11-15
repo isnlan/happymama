@@ -1,0 +1,47 @@
+<view class="pregnancy-page" wx:if="{{ready}}">
+  <view class="page-title">每周孕期指南</view>
+  <view class="page-subtitle">根据填写日期估算的孕周提供通用生活建议。</view>
+
+  <view wx:if="{{progress.hasWeeklyContent}}">
+    <view class="week-switcher">
+      <button class="week-button" data-week="{{previousWeek}}" bindtap="changeWeek" disabled="{{selectedWeek <= 4}}"
+        >上一周</button
+      >
+      <view class="week-current">第 {{selectedWeek}} 周<text wx:if="{{isCurrentWeek}}">当前</text></view>
+      <button class="week-button" data-week="{{nextWeek}}" bindtap="changeWeek" disabled="{{selectedWeek >= 40}}"
+        >下一周</button
+      >
+    </view>
+
+    <view class="card soft-card">
+      <view class="stage">{{guide.stage}}</view>
+      <view class="card-title">本周概览</view>
+      <view class="card-copy">{{guide.summary}}</view>
+    </view>
+
+    <view class="section-title">本周吃什么</view>
+    <view class="card">
+      <view class="card-title">营养重点</view>
+      <view class="card-copy">{{guide.nutrition}}</view>
+      <view class="divider"></view>
+      <view class="card-title">食物建议</view>
+      <view class="card-copy">{{guide.foods}}</view>
+    </view>
+
+    <view class="section-title">生活规律</view>
+    <view class="card mint-card"><view class="card-copy no-margin">{{guide.lifestyle}}</view></view>
+
+    <view class="section-title">需要留意</view>
+    <view class="card"><view class="card-copy no-margin">{{guide.attention}}</view></view>
+
+    <view class="section-title">家人支持重点</view>
+    <view class="card"><view class="card-copy no-margin">{{guide.familySupport}}</view></view>
+    <view class="notice">内容为通用健康管理参考；产检频率、饮食限制和活动量请以医生的个体化建议为准。</view>
+  </view>
+  <view wx:else class="empty-state card">
+    <view class="card-title">请先核对孕期日期</view>
+    <view class="card-copy"
+      >内置孕周指南提供给孕 4 至 40 周。日期早于范围、晚于今天或超过 42 周时，请先修改档案或咨询产科医生。</view
+    >
+  </view>
+</view>

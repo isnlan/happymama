@@ -1,54 +1,15 @@
 {
-  "pages": ["pages/home/index", "pages/message/index", "pages/my/index"],
-  "usingComponents": {
-    "t-toast": "tdesign-miniprogram/toast/toast"
-  },
-  "subpackages": [
-    {
-      "root": "pages/search",
-      "name": "search",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/my/info-edit",
-      "name": "edit",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/chat",
-      "name": "chat",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/login",
-      "name": "login",
-      "pages": ["login"]
-    },
-    {
-      "root": "pages/loginCode",
-      "name": "loginCode",
-      "pages": ["loginCode"]
-    },
-    {
-      "root": "pages/dataCenter",
-      "name": "dataCenter",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/setting",
-      "name": "setting",
-      "pages": ["index"]
-    },
-    {
-      "root": "pages/release",
-      "name": "release",
-      "pages": ["index"]
-    }
+  "pages": [
+    "pages/home/index",
+    "pages/pregnancy/index",
+    "pages/family/index",
+    "pages/my/index",
+    "pages/onboarding/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Weixin",
+    "navigationBarTitleText": "孕期好好过",
     "navigationBarTextStyle": "black"
   },
   "tabBar": {
@@ -56,20 +17,21 @@
     "list": [
       {
         "pagePath": "pages/home/index",
-        "text": "首页"
+        "text": "今日"
       },
       {
-        "pagePath": "pages/message/index",
-        "text": "消息"
+        "pagePath": "pages/pregnancy/index",
+        "text": "孕期"
+      },
+      {
+        "pagePath": "pages/family/index",
+        "text": "家庭"
       },
       {
         "pagePath": "pages/my/index",
         "text": "我的"
       }
     ]
-  },
-  "resolveAlias": {
-    "~/*": "/*"
   },
   "sitemapLocation": "sitemap.json"
 }

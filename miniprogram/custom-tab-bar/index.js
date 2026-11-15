@@ -1,19 +1,21 @@
-const app = getApp();
-
 Component({
   data: {
-    value: '', // 初始值设置为空，避免第一次加载时闪烁
-    unreadNum: 0, // 未读消息数量
+    value: '',
     list: [
       {
-        icon: 'home',
-        value: 'index',
-        label: '首页',
+        icon: 'calendar',
+        value: 'home',
+        label: '今日',
       },
       {
-        icon: 'chat',
-        value: 'notice',
-        label: '消息',
+        icon: 'book-open',
+        value: 'pregnancy',
+        label: '孕期',
+      },
+      {
+        icon: 'usergroup',
+        value: 'family',
+        label: '家庭',
       },
       {
         icon: 'user',
@@ -35,23 +37,12 @@ Component({
           });
         }
       }
-
-      // 同步全局未读消息数量
-      this.setUnreadNum(app.globalData.unreadNum);
-      app.eventBus.on('unread-num-change', (unreadNum) => {
-        this.setUnreadNum(unreadNum);
-      });
     },
   },
   methods: {
     handleChange(e) {
       const { value } = e.detail;
       wx.switchTab({ url: `/pages/${value}/index` });
-    },
-
-    /** 设置未读消息数量 */
-    setUnreadNum(unreadNum) {
-      this.setData({ unreadNum });
     },
   },
 });

@@ -1,75 +1,60 @@
-<t-toast id="t-toast" />
-
-<view class="my">
-  <image class="nav-bg" src="/static/bg_navbar.png" />
-  <nav title-text="我的" />
-  <view class="my-info">
-    <t-cell-group>
-      <t-cell wx:if="{{isLoad}}" bordered="{{false}}">
-        <t-avatar image="{{personalInfo.image}}" slot="left-icon" size="large" />
-        <view class="my-info__person" slot="description">
-          <view class="name">{{personalInfo.name}}</view>
-          <view class="tags">
-            <t-tag class="tag" variant="light" icon="discount">{{personalInfo.star}}</t-tag>
-            <t-tag class="tag" variant="light" icon="location">{{personalInfo.city}}</t-tag>
-          </view>
-        </view>
-        <t-icon slot="right-icon" name="edit" size="40rpx" color="#000000e6" bindtap="onNavigateTo" />
-      </t-cell>
-      <t-cell
-        wx:if="{{!isLoad}}"
-        title="请先登录/注册"
-        bordered="{{false}}"
-        t-class-title="cell-class-title"
-        t-class-center="cell-class-center"
-        bindtap="onLogin"
-      >
-        <t-avatar slot="left-icon" icon="user" size="128rpx" />
-      </t-cell>
-    </t-cell-group>
-    <t-divider t-class="divider-class" />
-    <t-grid t-class="grid-class">
-      <t-grid-item
-        wx:for="{{gridList}}"
-        wx:for-item="gridItem"
-        wx:key="type"
-        text="{{gridItem.name}}"
-        icon="{{gridItem.icon}}"
-        class="grid-item {{gridItem.type === 'all' ? 'split-line' : ''}}"
-        data-data="{{gridItem}}"
-        bindclick="onEleClick"
-      />
-    </t-grid>
+<view class="pregnancy-page" wx:if="{{ready}}">
+  <view class="profile-banner">
+    <view class="avatar">{{isMother ? '妈' : '家'}}</view>
+    <view
+      ><view class="profile-name">{{isMother ? profile.name : '家人视图'}}</view
+      ><view class="profile-status"
+        >{{isMother ? '管理这台设备上的孕期档案' : '仅查看本机已保存的孕期信息'}}</view
+      ></view
+    >
   </view>
 
-  <view class="my-service">
-    <view class="my-service--tips">推荐服务</view>
-    <t-grid column="{{4}}" class="my-service__list">
-      <t-grid-item
-        class="my-service__list-item"
-        wx:for="{{service}}"
-        wx:key="item"
-        text="{{item.name}}"
-        image="{{item.image}}"
-        url="{{item.url}}"
-        data-data="{{item}}"
-        bindclick="onEleClick"
-      />
-    </t-grid>
+  <view class="section-title">孕期档案</view>
+  <view class="card profile-card">
+    <view class="data-row"><text>当前进度</text><view>孕 {{progress.weeks}} 周 + {{progress.days}} 天</view></view>
+    <view class="data-row"><text>预计预产期</text><view>{{progress.dueDate}}</view></view>
+    <view class="data-row"
+      ><text>计算依据</text><view>{{profile.basis === 'lmp' ? '末次月经日期' : '预产期'}}</view></view
+    >
+    <button wx:if="{{isMother}}" class="secondary-button edit-button" bindtap="editProfile">编辑孕期档案</button>
+    <view wx:else class="readonly-tip">家人不能编辑孕期关键日期。</view>
   </view>
 
-  <t-cell-group theme="card">
-    <t-cell
-      wx:for="{{settingList}}"
-      wx:for-item="item"
-      wx:key="type"
-      title="{{item.name}}"
-      url="{{item.url}}"
-      leftIcon="{{item.icon}}"
-      hover
-      arrow
-      data-data="{{item}}"
-      bindclick="onEleClick"
-    />
-  </t-cell-group>
+  <view class="section-title">提醒设置</view>
+  <view class="card setting-card">
+    <view class="setting-row"
+      ><view><view>每日指南提醒</view><text>仅保存偏好</text></view
+      ><switch checked="{{reminders.dailyEnabled}}" color="#e77c63" bindchange="onDailyReminder"
+    /></view>
+    <view class="setting-row"
+      ><view><view>每周更新提醒</view><text>仅保存偏好</text></view
+      ><switch checked="{{reminders.weeklyEnabled}}" color="#e77c63" bindchange="onWeeklyReminder"
+    /></view>
+    <picker mode="time" value="{{reminders.dailyTime}}" bindchange="onTimeChange"
+      ><view class="setting-row time-row"
+        ><view><view>每日查看时间</view><text>本期不会后台自动推送</text></view
+        ><view class="time-value">{{reminders.dailyTime}}</view></view
+      ></picker
+    >
+  </view>
+
+  <view class="section-title">家庭</view>
+  <view class="card">
+    <view class="card-title">{{hasFamily ? '本机家庭演示已建立' : '还没有创建本机家庭'}}</view>
+    <view class="card-copy">家庭数据只保存于本机。跨设备邀请、真实同步和成员身份验证需要接入服务端。</view>
+    <button class="secondary-button edit-button" bindtap="goToFamily"
+      >{{hasFamily ? '管理本机成员' : '去创建家庭'}}</button
+    >
+  </view>
+
+  <view wx:if="{{!isMother}}" class="card mint-card">
+    <view class="card-title">切换回孕妈视图</view>
+    <view class="card-copy">仅用于本机演示权限差异。</view>
+    <button class="secondary-button edit-button" bindtap="switchToMother">切换视图</button>
+  </view>
+
+  <view class="section-title">内容说明</view>
+  <view class="notice"
+    >本小程序提供通用饮食、作息与注意事项，不能替代医疗建议、诊断或治疗。已有疾病、特殊饮食需求或异常症状时，请遵循产科医生的个体化建议。</view
+  >
 </view>

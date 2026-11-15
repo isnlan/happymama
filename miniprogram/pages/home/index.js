@@ -1,82 +1,102 @@
-import Message from 'tdesign-miniprogram/message/index';
-import request from '~/api/request';
-
-// 获取应用实例
-// const app = getApp()
+import { getDailyGuide, getWeeklyGuide } from '../../data/guides';
+import { getPregnancyProgress, getToday } from '../../utils/pregnancy';
+import { getState, toggleDailyTask, toggleFamilyTask } from '../../utils/pregnancyStore';
 
 Page({
   data: {
-    enable: false,
-    swiperList: [],
-    cardInfo: [],
-    // 发布
-    motto: 'Hello World',
-    userInfo: {},
-    hasUserInfo: false,
-    canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    canIUseGetUserProfile: false,
-    canIUseOpenData: wx.canIUse('open-data.type.userAvatarUrl') && wx.canIUse('open-data.type.userNickName'), // 如需尝试获取用户信息可改为false
+    ready: false,
+    profile: null,
+    progress: null,
+    guide: null,
+    daily: null,
+    tasks: [],
+    familyTask: null,
+    isMother: true,
+    greeting: '',
+    emptyMessage: '',
   },
-  // 生命周期
-  async onReady() {
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
 
-    this.setData({
-      cardInfo: cardRes.data,
-      focusCardInfo: cardRes.data.slice(0, 3),
-      swiperList: swiperRes.data,
-    });
+  onShow() {
+    this.loadPage();
   },
-  onLoad(option) {
-    if (wx.getUserProfile) {
-      this.setData({
-        canIUseGetUserProfile: true,
-      });
-    }
-    if (option.oper) {
-      let content = '';
-      if (option.oper === 'release') {
-        content = '发布成功';
-      } else if (option.oper === 'save') {
-        content = '保存成功';
-      }
-      this.showOperMsg(content);
-    }
-  },
-  onRefresh() {
-    this.refresh();
-  },
-  async refresh() {
-    this.setData({
-      enable: true,
-    });
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
 
-    setTimeout(() => {
+  loadPage() {
+    const state = getState();
+    if (!state.profile) {
+      wx.redirectTo({ url: '/pages/onboarding/index' });
+      return;
+    }
+    const progress = getPregnancyProgress(state.profile);
+    if (!progress || !progress.hasWeeklyContent) {
+      const emptyMessage =
+        !progress || progress.status === 'future'
+          ? '填写的日期晚于今天。'
+          : progress.status === 'past-range'
+          ? '当前日期已超过 42 周。'
+          : '内置每周指南从孕 4 周开始提供。';
       this.setData({
-        enable: false,
-        cardInfo: cardRes.data,
-        swiperList: swiperRes.data,
+        ready: true,
+        profile: state.profile,
+        progress,
+        guide: null,
+        daily: null,
+        tasks: [],
+        emptyMessage,
       });
-    }, 1500);
-  },
-  showOperMsg(content) {
-    Message.success({
-      context: this,
-      offset: [120, 32],
-      duration: 4000,
-      content,
+      return;
+    }
+    const today = getToday();
+    const daily = getDailyGuide(progress.contentWeek, today);
+    const completedTasks = state.dailyTasks[today] || {};
+    const familyCompleted = state.familyTasks[today] || {};
+    this.setData({
+      ready: true,
+      profile: state.profile,
+      progress,
+      progressPercent: Math.min(100, Math.max(0, (progress.weeks / 40) * 100)),
+      guide: getWeeklyGuide(progress.contentWeek),
+      daily: {
+        ...daily,
+        attention: daily.attention.map((item) => ({
+          ...item,
+          className: item.level === '需要尽快咨询医生' ? 'urgent' : '',
+        })),
+      },
+      tasks: daily.tasks.map((task) => {
+        const completed = Boolean(completedTasks[task.id]);
+        return {
+          ...task,
+          completed,
+          statusText: completed ? '已完成' : '待完成',
+          className: completed ? 'completed' : '',
+        };
+      }),
+      familyTask: (() => {
+        const completed = Boolean(familyCompleted[daily.familyTask.id]);
+        return {
+          ...daily.familyTask,
+          completed,
+          title: completed ? '已完成支持事项' : daily.familyTask.title,
+          className: completed ? 'completed' : '',
+        };
+      })(),
+      isMother: state.viewerRole === 'mother',
+      greeting: state.viewerRole === 'mother' ? '今天也请好好照顾自己' : '今天，一起照顾好她',
     });
   },
-  goRelease() {
-    wx.navigateTo({
-      url: '/pages/release/index',
-    });
+
+  toggleTask(e) {
+    if (!this.data.isMother) return;
+    toggleDailyTask(e.currentTarget.dataset.id);
+    this.loadPage();
+  },
+
+  toggleFamilyTask() {
+    toggleFamilyTask('family-support');
+    this.loadPage();
+  },
+
+  goToProfile() {
+    wx.switchTab({ url: '/pages/my/index' });
   },
 });

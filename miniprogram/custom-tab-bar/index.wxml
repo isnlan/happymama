@@ -1,5 +1,6 @@
 <t-tab-bar value="{{ value }}" theme="tag" split="{{ false }}" bind:change="handleChange">
-  <t-tab-bar-item icon="home" value="home">首页</t-tab-bar-item>
-  <t-tab-bar-item icon="chat" value="message" badge-props="{{ { count: unreadNum } }}">消息</t-tab-bar-item>
+  <t-tab-bar-item icon="calendar" value="home">今日</t-tab-bar-item>
+  <t-tab-bar-item icon="book-open" value="pregnancy">孕期</t-tab-bar-item>
+  <t-tab-bar-item icon="usergroup" value="family">家庭</t-tab-bar-item>
   <t-tab-bar-item icon="user" value="my">我的</t-tab-bar-item>
 </t-tab-bar>
