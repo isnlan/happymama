@@ -17,7 +17,7 @@
     "list": [
       {
         "pagePath": "pages/home/index",
-        "text": "今日"
+        "text": "主页"
       },
       {
         "pagePath": "pages/pregnancy/index",

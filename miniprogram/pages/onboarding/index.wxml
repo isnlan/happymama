@@ -46,7 +46,7 @@
   </view>
 
   <button wx:if="{{role === 'mother' || isEdit}}" class="save-button" bindtap="saveMotherProfile"
-    >{{isEdit ? '保存修改' : '确认并进入今日'}}</button
+    >{{isEdit ? '保存修改' : '确认并进入主页'}}</button
   >
   <view class="disclaimer">以上日期为基于填写信息的估算，用于健康管理参考，不替代产检和医生诊断。</view>
 </view>

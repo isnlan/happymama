@@ -3,9 +3,9 @@ Component({
     value: '',
     list: [
       {
-        icon: 'calendar',
+        icon: 'home',
         value: 'home',
-        label: '今日',
+        label: '主页',
       },
       {
         icon: 'book-open',
