@@ -1,0 +1,1 @@
+<view wx:if="{{ready}}" class="planet-page">内容筹备中</view>

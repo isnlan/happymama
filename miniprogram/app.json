@@ -2,6 +2,7 @@
   "pages": [
     "pages/home/index",
     "pages/pregnancy/index",
+    "pages/planet/index",
     "pages/family/index",
     "pages/my/index",
     "pages/onboarding/index"
@@ -22,6 +23,10 @@
       {
         "pagePath": "pages/pregnancy/index",
         "text": "孕期"
+      },
+      {
+        "pagePath": "pages/planet/index",
+        "text": "星球"
       },
       {
         "pagePath": "pages/family/index",

@@ -13,6 +13,11 @@ Component({
         label: '孕期',
       },
       {
+        icon: 'earth',
+        value: 'planet',
+        label: '星球',
+      },
+      {
         icon: 'usergroup',
         value: 'family',
         label: '家庭',
