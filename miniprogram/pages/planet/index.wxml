@@ -1,1 +1,47 @@
-<view wx:if="{{ready}}" class="planet-page">内容筹备中</view>
+<view wx:if="{{ready}}" class="planet-page">
+  <view class="sudoku-hero">
+    <view>
+      <view class="sudoku-title">数独</view>
+      <view class="sudoku-description">每行、每列和每个九宫格</view>
+      <view class="sudoku-description">填入 1–9，数字不重复。</view>
+    </view>
+    <view class="mini-grid" aria-hidden="true">
+      <view>5</view><view>3</view><view class="mini-grid-selected">4</view>
+      <view>6</view><view></view><view>2</view>
+      <view></view><view>9</view><view>8</view>
+    </view>
+  </view>
+
+  <view wx:if="{{resume}}" class="resume-card">
+    <view class="resume-header">
+      <view>
+        <view class="sudoku-heading">上次进度</view>
+        <view class="sudoku-description">{{resume.label}} · {{resume.time}}</view>
+      </view>
+      <text class="resume-count" aria-label="已正确填入 {{resume.filled}} 格，共 {{resume.total}} 个空格">
+        {{resume.filled}} / {{resume.total}}
+      </text>
+    </view>
+    <progress class="resume-progress" percent="{{resume.percent}}" stroke-width="6" border-radius="8" activeColor="#a94835" backgroundColor="#ffe8dc" />
+    <button class="sudoku-button sudoku-primary" bindtap="resumeSudoku">
+      继续游戏 <t-icon name="arrow-right" size="32rpx" />
+    </button>
+  </view>
+
+  <view class="new-sudoku">
+    <view class="sudoku-heading">新游戏</view>
+    <view class="difficulty-grid">
+      <button
+        wx:for="{{difficulties}}"
+        wx:key="id"
+        class="difficulty-button {{difficulty === item.id ? 'is-selected' : ''}}"
+        aria-pressed="{{difficulty === item.id}}"
+        data-difficulty="{{item.id}}"
+        bindtap="selectDifficulty"
+      >{{item.label}}</button>
+    </view>
+    <button class="sudoku-button {{resume ? 'sudoku-secondary' : 'sudoku-primary'}}" bindtap="startSudoku">
+      开始新游戏
+    </button>
+  </view>
+</view>

@@ -1,0 +1,208 @@
+@paper: #fffdfb;
+@ink: #3e3936;
+@muted: #75645c;
+@line: #efded5;
+@brand: #a94835;
+@grid-line: #e9dcd5;
+@grid-strong: #a28a7d;
+@error: #a51c37;
+
+.sudoku-page {
+  padding: 18rpx 32rpx calc(34rpx + env(safe-area-inset-bottom));
+}
+
+.sudoku-page button {
+  box-sizing: border-box;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  color: @ink;
+  line-height: 1.2;
+
+  &::after { border: 0; }
+  &[disabled] { opacity: 0.48; }
+}
+
+.game-header,
+.game-controls,
+.settings-panel {
+  display: flex;
+  align-items: center;
+}
+
+.game-header {
+  justify-content: space-between;
+  gap: 10rpx;
+  margin-bottom: 14rpx;
+}
+
+.game-level {
+  color: @muted;
+  font-size: 26rpx;
+  white-space: nowrap;
+
+  text { color: @brand; font-weight: 650; }
+}
+
+.game-controls { gap: 10rpx; }
+
+.game-clock,
+.cover-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.game-clock {
+  font-size: 38rpx;
+  font-weight: 650;
+}
+
+.sudoku-page .header-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84rpx;
+  min-width: 72rpx;
+  border: 0;
+  background: transparent;
+  color: @brand;
+  font-size: 25rpx;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.sudoku-page .settings-button { gap: 6rpx; padding: 0 4rpx; }
+
+.settings-panel {
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 22rpx;
+  padding: 14rpx 18rpx 14rpx 22rpx;
+  border: 1rpx solid @line;
+  border-radius: 22rpx;
+  background: @paper;
+
+  switch { flex-shrink: 0; margin: 0; }
+}
+
+.settings-title { font-size: 27rpx; font-weight: 650; }
+.settings-description { margin-top: 5rpx; color: @muted; font-size: 23rpx; line-height: 1.35; }
+
+.board-wrap {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2rpx solid @grid-strong;
+  border-radius: 18rpx;
+  background: @paper;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template: repeat(9, minmax(0, 1fr)) / repeat(9, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+}
+
+.sudoku-page .sudoku-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border: solid @grid-line;
+  border-width: 0 1rpx 1rpx 0;
+  border-radius: 0;
+  background: transparent;
+  color: @brand;
+  font-size: 36rpx;
+  font-weight: 600;
+
+  &:nth-child(3n) { border-right: 2rpx solid @grid-strong; }
+  &:nth-child(9n) { border-right: 0; }
+  &:nth-child(n + 19):nth-child(-n + 27),
+  &:nth-child(n + 46):nth-child(-n + 54) { border-bottom: 2rpx solid @grid-strong; }
+  &:nth-last-child(-n + 9) { border-bottom: 0; }
+  &.is-given { color: @ink; font-weight: 700; }
+  &.is-peer { background: #fff2ea; }
+  &.is-active { background: #ffe8dc; box-shadow: inset 0 0 0 3rpx @brand; }
+  &.is-conflict { background: #ffe4eb; color: @error; text-decoration: underline; }
+}
+
+.board-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+  height: 100%;
+}
+
+.cover-title { font-size: 44rpx; font-weight: 700; }
+.cover-time { color: @muted; }
+
+.sudoku-page .cover-button {
+  min-height: 86rpx;
+  padding: 0 32rpx;
+  border-radius: 20rpx;
+  background: @brand;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 650;
+}
+
+.board-actions,
+.number-keys {
+  display: grid;
+}
+
+.board-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.sudoku-page .board-action,
+.sudoku-page .number-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  min-height: 92rpx;
+  border: 1rpx solid @line;
+  background: @paper;
+}
+
+.sudoku-page .board-action {
+  flex-direction: column;
+  gap: 5rpx;
+  border-radius: 16rpx;
+  font-size: 23rpx;
+}
+
+.game-feedback {
+  min-height: 35rpx;
+  margin: 13rpx 0;
+  color: @muted;
+  font-size: 24rpx;
+
+  &.is-conflict { color: @error; }
+}
+
+.number-keys {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7rpx;
+}
+
+.sudoku-page .number-key {
+  border-radius: 13rpx;
+  color: @brand;
+  font-size: 38rpx;
+  font-weight: 650;
+
+  &.is-candidate {
+    border-color: #8bb9a0;
+    background: #dff3e7;
+    color: #245940;
+  }
+}

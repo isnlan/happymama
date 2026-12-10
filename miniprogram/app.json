@@ -5,7 +5,8 @@
     "pages/planet/index",
     "pages/family/index",
     "pages/my/index",
-    "pages/onboarding/index"
+    "pages/onboarding/index",
+    "pages/sudoku/index"
   ],
   "window": {
     "backgroundTextStyle": "light",

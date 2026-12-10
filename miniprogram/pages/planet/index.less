@@ -1,11 +1,141 @@
 @import '/variable.less';
 
 .planet-page {
+  box-sizing: border-box;
+  padding: 42rpx 38rpx calc(@tab-bar-height + 32rpx + env(safe-area-inset-bottom));
+}
+
+.sudoku-hero,
+.resume-card {
+  border: 1rpx solid #efded5;
+  border-radius: 36rpx;
+}
+
+.sudoku-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 286rpx;
+  box-sizing: border-box;
+  padding: 38rpx;
+  background: #ffebdf;
+}
+
+.sudoku-title {
+  margin-bottom: 8rpx;
+  font-size: 76rpx;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.sudoku-description {
+  color: #75645c;
+  font-size: 25rpx;
+  line-height: 1.5;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  flex: 0 0 168rpx;
+  height: 168rpx;
+  margin-left: 20rpx;
+  overflow: hidden;
+  transform: rotate(7deg);
+  border: 1rpx solid #a28a7d;
+  border-radius: 24rpx;
+  background: #fffdfb;
+  color: #75645c;
+
+  view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: solid #e9dcd5;
+    border-width: 0 1rpx 1rpx 0;
+    font-weight: 600;
+  }
+
+  view:nth-child(3n) { border-right: 0; }
+  view:nth-last-child(-n + 3) { border-bottom: 0; }
+}
+
+.mini-grid-selected {
+  background: #ffe8dc;
+  color: #a94835;
+}
+
+.resume-card {
+  margin-top: 34rpx;
+  padding: 30rpx;
+  background: #fffdfb;
+}
+
+.resume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sudoku-heading {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.resume-count {
+  color: #a94835;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.resume-progress { margin: 24rpx 0; }
+.new-sudoku { margin-top: 40rpx; }
+
+.difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14rpx;
+  margin: 20rpx 0;
+}
+
+.sudoku-button,
+.difficulty-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  box-sizing: border-box;
-  padding: 0 28rpx calc(@tab-bar-height + env(safe-area-inset-bottom));
-  color: #766b64;
+  gap: 12rpx;
+  width: 100%;
+  min-height: 86rpx;
+  margin: 0;
+  padding: 0 16rpx;
+  border: 1rpx solid #efded5;
+  border-radius: 20rpx;
+  background: #fffdfb;
+  color: #3e3936;
+  font-size: 28rpx;
+  line-height: 1.35;
+
+  &::after { border: 0; }
+}
+
+.sudoku-primary,
+.sudoku-secondary {
+  font-weight: 650;
+}
+
+.sudoku-primary {
+  border-color: #a94835;
+  background: #a94835;
+  color: #fff;
+}
+
+.sudoku-secondary,
+.difficulty-button.is-selected {
+  color: #a94835;
+}
+
+.difficulty-button.is-selected {
+  border-color: #a94835;
+  background: #ffe8dc;
+  font-weight: 700;
 }

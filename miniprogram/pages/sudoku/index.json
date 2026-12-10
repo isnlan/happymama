@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "数独",
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
+}

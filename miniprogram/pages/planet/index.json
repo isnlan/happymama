@@ -1,3 +1,6 @@
 {
-  "navigationBarTitleText": "星球"
+  "navigationBarTitleText": "星球",
+  "usingComponents": {
+    "t-icon": "tdesign-miniprogram/icon/icon"
+  }
 }
